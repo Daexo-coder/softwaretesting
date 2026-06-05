@@ -1305,7 +1305,8 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     borderWidth: 1,
     borderColor: "#D9E0EA",
-    color: "#071226"
+    color: "#071226",
+    placeholderTextColor: "#94A3B8"
   },
   textArea: { minHeight: 104, textAlignVertical: "top" },
   primaryButton: { backgroundColor: "#078F88", padding: 14, borderRadius: 8, alignItems: "center", marginTop: 8 },
@@ -1408,7 +1409,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 8
   },
-  searchInput: { flex: 1, color: "#071226", paddingVertical: 10, fontWeight: "700" },
+  searchInput: { flex: 1, color: "#071226", paddingVertical: 10, fontWeight: "700", placeholderTextColor: "#94A3B8" },
   filterLabel: { color: "#0A2B5A", fontSize: 12, fontWeight: "900", marginBottom: 7, marginTop: 6 },
   filterRow: { flexDirection: "row", flexWrap: "nowrap", marginBottom: 10 },
   chipScroller: { paddingRight: 6, paddingBottom: 2 },
@@ -1526,7 +1527,8 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 46,
     color: "#071226",
-    fontWeight: "700"
+    fontWeight: "700",
+    placeholderTextColor: "#94A3B8"
   },
   readOnlyMerchantText: {
     flex: 1,
@@ -1640,7 +1642,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#E4F7F5",
     paddingHorizontal: 14,
     color: "#071226",
-    fontWeight: "800"
+    fontWeight: "800",
+    placeholderTextColor: "#94A3B8"
   },
   summaryDivider: {
     height: 1,
@@ -1862,6 +1865,6 @@ const styles = StyleSheet.create({
   scanner: { flex: 1 },
   textCenter: { textAlign: "center" },
   passwordContainer: { position: "relative", marginBottom: 12 },
-  passwordInput: { backgroundColor: "#FFFFFF", borderRadius: 8, padding: 12, borderWidth: 1, borderColor: "#D9E0EA", paddingRight: 48 },
+  passwordInput: { backgroundColor: "#FFFFFF", borderRadius: 8, padding: 12, borderWidth: 1, borderColor: "#D9E0EA", paddingRight: 48, color: "#071226", placeholderTextColor: "#94A3B8" },
   eyeButton: { position: "absolute", right: 12, top: "50%", transform: [{ translateY: -12 }] }
 });
