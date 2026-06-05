@@ -5,8 +5,19 @@
     "version": "1.0.0",
     "sdkVersion": "54.0.0",
     "jsEngine": "jsc",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "entryPoint": "./index.js",
-    "assetBundlePatterns": ["**/*"]
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2b06082d-2342-4e56-bb36-180c388ec71f"
+      }
+    }
   }
 }
