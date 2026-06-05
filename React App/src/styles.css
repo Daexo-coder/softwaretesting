@@ -81,10 +81,12 @@ h2 {
 
 .loginPage {
   display: grid;
-  grid-template-columns: minmax(300px, 440px) minmax(340px, 1fr);
+  grid-template-columns: minmax(300px, 440px) minmax(340px, 560px);
   min-height: 100vh;
   padding: 28px;
   place-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .loginPanel,

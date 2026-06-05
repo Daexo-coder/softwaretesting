@@ -857,7 +857,7 @@ export default function App() {
             </>
           )}
           <TouchableOpacity style={styles.primaryButton} onPress={isRegister ? register : login}>
-            <Text style={styles.primaryText}>{isRegister ? "Register" : "Enter mobile app"}</Text>
+            <Text style={styles.primaryText}>{isRegister ? "Register" : "Enter"}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.ghostButton} onPress={() => { setScreen(isRegister ? "login" : "register"); setAuthMessage(""); setAuthMessageType("error"); setShowPassword(false); setShowConfirmPassword(false); }}>
             <Text style={styles.ghostText}>{isRegister ? "Already have account? Login" : "Create account"}</Text>
