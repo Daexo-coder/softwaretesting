@@ -830,21 +830,26 @@ export default function App() {
           {authMessage ? <Text style={[styles.messageText, authMessageType === "success" ? styles.successText : authMessageType === "warning" ? styles.warningText : styles.errorText]}>{authMessage}</Text> : null}
           {isRegister && (
             <>
-              <TextInput style={styles.input} placeholder="First name" value={loginData.firstName} onChangeText={(text) => setLoginField("firstName", text)} />
-              <TextInput style={styles.input} placeholder="Second name" value={loginData.secondName} onChangeText={(text) => setLoginField("secondName", text)} />
+              <Text style={styles.fieldLabel}>First name</Text>
+              <TextInput style={styles.input} placeholder="Enter your first name" value={loginData.firstName} onChangeText={(text) => setLoginField("firstName", text)} />
+              <Text style={styles.fieldLabel}>Second name</Text>
+              <TextInput style={styles.input} placeholder="Enter your second name" value={loginData.secondName} onChangeText={(text) => setLoginField("secondName", text)} />
             </>
           )}
-          <TextInput style={styles.input} placeholder="Email" keyboardType="email-address" autoCapitalize="none" value={loginData.email} onChangeText={(text) => setLoginField("email", text)} />
+          <Text style={styles.fieldLabel}>Email</Text>
+          <TextInput style={styles.input} placeholder="your.email@example.com" keyboardType="email-address" autoCapitalize="none" value={loginData.email} onChangeText={(text) => setLoginField("email", text)} />
+          <Text style={styles.fieldLabel}>Password</Text>
           <View style={styles.passwordContainer}>
-            <TextInput style={styles.passwordInput} placeholder="Password" secureTextEntry={!showPassword} value={loginData.password} onChangeText={(text) => setLoginField("password", text)} />
+            <TextInput style={styles.passwordInput} placeholder="Enter your password" secureTextEntry={!showPassword} value={loginData.password} onChangeText={(text) => setLoginField("password", text)} />
             <TouchableOpacity style={styles.eyeButton} onPress={() => setShowPassword(!showPassword)}>
               <MaterialCommunityIcons name={showPassword ? "eye" : "eye-off"} size={20} color="#64748B" />
             </TouchableOpacity>
           </View>
           {isRegister && (
             <>
+              <Text style={styles.fieldLabel}>Confirm password</Text>
               <View style={styles.passwordContainer}>
-                <TextInput style={styles.passwordInput} placeholder="Confirm password" secureTextEntry={!showConfirmPassword} value={loginData.confirmPassword} onChangeText={(text) => setLoginField("confirmPassword", text)} />
+                <TextInput style={styles.passwordInput} placeholder="Re-enter your password" secureTextEntry={!showConfirmPassword} value={loginData.confirmPassword} onChangeText={(text) => setLoginField("confirmPassword", text)} />
                 <TouchableOpacity style={styles.eyeButton} onPress={() => setShowConfirmPassword(!showConfirmPassword)}>
                   <MaterialCommunityIcons name={showConfirmPassword ? "eye" : "eye-off"} size={20} color="#64748B" />
                 </TouchableOpacity>
@@ -895,6 +900,7 @@ export default function App() {
 
             <View style={styles.searchField}>
               <MaterialCommunityIcons name="magnify" size={21} color="#53627B" />
+              <Text style={{fontSize: 12, color: "#5F6F8A", position: "absolute", left: 35, top: -18, fontWeight: "700"}}>Search</Text>
               <TextInput style={styles.searchInput} placeholder="Search products" value={filters.search} onChangeText={(text) => setFilters((f) => ({ ...f, search: text }))} />
             </View>
 
@@ -946,6 +952,8 @@ export default function App() {
                 </View>
               </View>
 
+              <Text style={styles.filterLabel}>Price range</Text>
+              <Text style={styles.filterLabel}>Price range</Text>
               <View style={styles.priceRow}>
                 <TextInput style={[styles.input, styles.priceInput]} placeholder="Min" keyboardType="numeric" value={filters.priceMin} onChangeText={(text) => setFilters((f) => ({ ...f, priceMin: text }))} />
                 <TextInput style={[styles.input, styles.priceInput]} placeholder="Max" keyboardType="numeric" value={filters.priceMax} onChangeText={(text) => setFilters((f) => ({ ...f, priceMax: text }))} />
@@ -1025,39 +1033,46 @@ export default function App() {
 
               <View style={styles.iconInput}>
                 <MaterialCommunityIcons name="account-outline" size={20} color="#5F6F8A" />
-                <TextInput style={[styles.iconTextInput, checkoutFieldErrors.fullName && styles.inputInvalid]} placeholder="Full name" value={deliveryForm.fullName} onChangeText={handleFullNameChange} />
+                <TextInput style={[styles.iconTextInput, checkoutFieldErrors.fullName && styles.inputInvalid]} placeholder="Enter full name" value={deliveryForm.fullName} onChangeText={handleFullNameChange} />
               </View>
+              <Text style={{color: "#5F6F8A", fontSize: 11, marginTop: -8, marginBottom: 8}}>Full name</Text>
               {checkoutFieldErrors.fullName ? (
                 <Text style={[styles.messageText, styles.errorText, styles.fieldErrorText]}>{checkoutFieldErrors.fullName}</Text>
               ) : null}
               <View style={styles.iconInput}>
                 <MaterialCommunityIcons name="phone-outline" size={20} color="#5F6F8A" />
-                <TextInput style={[styles.iconTextInput, checkoutFieldErrors.phone && styles.inputInvalid]} placeholder="Phone number" keyboardType="phone-pad" value={deliveryForm.phone} onChangeText={handlePhoneChange} />
+                <TextInput style={[styles.iconTextInput, checkoutFieldErrors.phone && styles.inputInvalid]} placeholder="e.g. +263-123-456-789" keyboardType="phone-pad" value={deliveryForm.phone} onChangeText={handlePhoneChange} />
               </View>
+              <Text style={{color: "#5F6F8A", fontSize: 11, marginTop: -8, marginBottom: 8}}>Phone number</Text>
               {checkoutFieldErrors.phone ? (
                 <Text style={[styles.messageText, styles.errorText, styles.fieldErrorText]}>{checkoutFieldErrors.phone}</Text>
               ) : null}
               <View style={[styles.formSplitRow, viewportWidth < 640 && styles.formSplitColumn]}>
                 <View style={[styles.iconInput, styles.formSplitInput]}>
                   <MaterialCommunityIcons name="office-building-outline" size={20} color="#5F6F8A" />
-                  <TextInput style={[styles.iconTextInput, checkoutFieldErrors.district && styles.inputInvalid]} placeholder="District" value={deliveryForm.district} onChangeText={(text) => handleDeliveryFieldChange("district", text)} />
+                  <TextInput style={[styles.iconTextInput, checkoutFieldErrors.district && styles.inputInvalid]} placeholder="e.g. Harare" value={deliveryForm.district} onChangeText={(text) => handleDeliveryFieldChange("district", text)} />
                 </View>
+                <Text style={{color: "#5F6F8A", fontSize: 11, marginTop: -8, marginBottom: 8}}>District</Text>
                 {checkoutFieldErrors.district ? (
                   <Text style={[styles.messageText, styles.errorText, styles.fieldErrorText]}>{checkoutFieldErrors.district}</Text>
                 ) : null}
                 <View style={[styles.iconInput, styles.formSplitInput]}>
                   <MaterialCommunityIcons name="map-marker-outline" size={20} color="#5F6F8A" />
-                  <TextInput style={[styles.iconTextInput, checkoutFieldErrors.town && styles.inputInvalid]} placeholder="Town" value={deliveryForm.town} onChangeText={(text) => handleDeliveryFieldChange("town", text)} />
+                  <TextInput style={[styles.iconTextInput, checkoutFieldErrors.town && styles.inputInvalid]} placeholder="e.g. City Centre" value={deliveryForm.town} onChangeText={(text) => handleDeliveryFieldChange("town", text)} />
                 </View>
+                <Text style={{color: "#5F6F8A", fontSize: 11, marginTop: -8, marginBottom: 8}}>Town</Text>
                 {checkoutFieldErrors.town ? (
                   <Text style={[styles.messageText, styles.errorText, styles.fieldErrorText]}>{checkoutFieldErrors.town}</Text>
                 ) : null}
               </View>
               {deliveryForm.deliveryOption === "Delivery" && (
-                <View style={[styles.iconInput, styles.addressInput]}>
-                  <MaterialCommunityIcons name="home-outline" size={20} color="#5F6F8A" />
-                  <TextInput style={[styles.iconTextInput, styles.addressText]} placeholder="Address" multiline value={deliveryForm.address} onChangeText={(text) => handleDeliveryFieldChange("address", text)} />
-                </View>
+                <>
+                  <View style={[styles.iconInput, styles.addressInput]}>
+                    <MaterialCommunityIcons name="home-outline" size={20} color="#5F6F8A" />
+                    <TextInput style={[styles.iconTextInput, styles.addressText]} placeholder="Street address, apartment, etc." multiline value={deliveryForm.address} onChangeText={(text) => handleDeliveryFieldChange("address", text)} />
+                  </View>
+                  <Text style={{color: "#5F6F8A", fontSize: 11, marginTop: -8, marginBottom: 8}}>Address</Text>
+                </>
               )}
               {checkoutFieldErrors.address ? (
                 <Text style={[styles.messageText, styles.errorText, styles.fieldErrorText]}>{checkoutFieldErrors.address}</Text>
@@ -1078,8 +1093,9 @@ export default function App() {
               </View>
               <View style={styles.iconInput}>
                 <MaterialCommunityIcons name="office-building-outline" size={20} color="#5F6F8A" />
-                <TextInput style={[styles.iconTextInput, checkoutFieldErrors.pickupPoint && styles.inputInvalid]} placeholder="Pickup point" value={deliveryForm.pickupPoint} onChangeText={(text) => handleDeliveryFieldChange("pickupPoint", text)} />
+                <TextInput style={[styles.iconTextInput, checkoutFieldErrors.pickupPoint && styles.inputInvalid]} placeholder="e.g. Maseru Mall" value={deliveryForm.pickupPoint} onChangeText={(text) => handleDeliveryFieldChange("pickupPoint", text)} />
               </View>
+              <Text style={{color: "#5F6F8A", fontSize: 11, marginTop: -8, marginBottom: 8}}>Pickup point</Text>
               {checkoutFieldErrors.pickupPoint ? (
                 <Text style={[styles.messageText, styles.errorText, styles.fieldErrorText]}>{checkoutFieldErrors.pickupPoint}</Text>
               ) : null}
@@ -1107,15 +1123,17 @@ export default function App() {
                 <>
                   <View style={styles.iconInput}>
                     <MaterialCommunityIcons name="credit-card-outline" size={20} color="#5F6F8A" />
-                    <TextInput style={[styles.iconTextInput, checkoutFieldErrors.bankCardNumber && styles.inputInvalid]} placeholder="Card number" keyboardType="numeric" value={deliveryForm.bankCardNumber} onChangeText={(text) => handleDeliveryFieldChange("bankCardNumber", text)} />
+                    <TextInput style={[styles.iconTextInput, checkoutFieldErrors.bankCardNumber && styles.inputInvalid]} placeholder="1234 5678 9012 3456" keyboardType="numeric" value={deliveryForm.bankCardNumber} onChangeText={(text) => handleDeliveryFieldChange("bankCardNumber", text)} />
                   </View>
+                  <Text style={{color: "#5F6F8A", fontSize: 11, marginTop: -8, marginBottom: 8}}>Card number</Text>
                   {checkoutFieldErrors.bankCardNumber ? (
                     <Text style={[styles.messageText, styles.errorText, styles.fieldErrorText]}>{checkoutFieldErrors.bankCardNumber}</Text>
                   ) : null}
                   <View style={styles.iconInput}>
                     <MaterialCommunityIcons name="lock-outline" size={20} color="#5F6F8A" />
-                    <TextInput style={[styles.iconTextInput, checkoutFieldErrors.bankCvv && styles.inputInvalid]} placeholder="CVV" keyboardType="numeric" value={deliveryForm.bankCvv} onChangeText={(text) => handleDeliveryFieldChange("bankCvv", text)} />
+                    <TextInput style={[styles.iconTextInput, checkoutFieldErrors.bankCvv && styles.inputInvalid]} placeholder="123" keyboardType="numeric" value={deliveryForm.bankCvv} onChangeText={(text) => handleDeliveryFieldChange("bankCvv", text)} />
                   </View>
+                  <Text style={{color: "#5F6F8A", fontSize: 11, marginTop: -8, marginBottom: 8}}>CVV (3 digits)</Text>
                   {checkoutFieldErrors.bankCvv ? (
                     <Text style={[styles.messageText, styles.errorText, styles.fieldErrorText]}>{checkoutFieldErrors.bankCvv}</Text>
                   ) : null}
@@ -1130,16 +1148,18 @@ export default function App() {
                   ) : (
                     <View style={styles.iconInput}>
                       <MaterialCommunityIcons name="storefront-outline" size={20} color="#5F6F8A" />
-                      <TextInput style={[styles.iconTextInput, checkoutFieldErrors.paymentMerchant && styles.inputInvalid]} placeholder="Merchant name" value={deliveryForm.paymentMerchant} onChangeText={(text) => handleDeliveryFieldChange("paymentMerchant", text)} />
+                      <TextInput style={[styles.iconTextInput, checkoutFieldErrors.paymentMerchant && styles.inputInvalid]} placeholder="e.g. NetOne, Econet" value={deliveryForm.paymentMerchant} onChangeText={(text) => handleDeliveryFieldChange("paymentMerchant", text)} />
                     </View>
                   )}
+                  <Text style={{color: "#5F6F8A", fontSize: 11, marginTop: -8, marginBottom: 8}}>Merchant name</Text>
                   {checkoutFieldErrors.paymentMerchant ? (
                     <Text style={[styles.messageText, styles.errorText, styles.fieldErrorText]}>{checkoutFieldErrors.paymentMerchant}</Text>
                   ) : null}
                   <View style={styles.iconInput}>
                     <MaterialCommunityIcons name="receipt-text-outline" size={20} color="#5F6F8A" />
-                    <TextInput style={[styles.iconTextInput, checkoutFieldErrors.paymentTransactionId && styles.inputInvalid]} placeholder="Transaction ID" value={deliveryForm.paymentTransactionId} onChangeText={(text) => handleDeliveryFieldChange("paymentTransactionId", text)} />
+                    <TextInput style={[styles.iconTextInput, checkoutFieldErrors.paymentTransactionId && styles.inputInvalid]} placeholder="e.g. TRX123456789" value={deliveryForm.paymentTransactionId} onChangeText={(text) => handleDeliveryFieldChange("paymentTransactionId", text)} />
                   </View>
+                  <Text style={{color: "#5F6F8A", fontSize: 11, marginTop: -8, marginBottom: 8}}>Transaction ID</Text>
                   {checkoutFieldErrors.paymentTransactionId ? (
                     <Text style={[styles.messageText, styles.errorText, styles.fieldErrorText]}>{checkoutFieldErrors.paymentTransactionId}</Text>
                   ) : null}
@@ -1307,6 +1327,13 @@ const styles = StyleSheet.create({
     borderColor: "#D9E0EA",
     color: "#071226",
     placeholderTextColor: "#94A3B8"
+  },
+  fieldLabel: {
+    color: "#071226",
+    fontWeight: "900",
+    fontSize: 14,
+    marginBottom: 6,
+    marginTop: 4
   },
   textArea: { minHeight: 104, textAlignVertical: "top" },
   primaryButton: { backgroundColor: "#078F88", padding: 14, borderRadius: 8, alignItems: "center", marginTop: 8 },
