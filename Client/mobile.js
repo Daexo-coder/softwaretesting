@@ -14,7 +14,7 @@ import {
   matchesProduct,
   mergeCatalogAndInventory,
   sortProducts
-} from "../firebase/catalog.js";
+} from "./firebase/catalog.js";
 
 const SESSION_KEY = "ict-mobile-session";
 const DEFAULT_CUSTOMER = {

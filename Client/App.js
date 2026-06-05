@@ -23,7 +23,7 @@ import {
   matchesProduct,
   mergeCatalogAndInventory,
   sortProducts
-} from "../firebase/catalog.js";
+} from "./firebase/catalog.js";
 import {
   SafeAreaView,
   ScrollView,

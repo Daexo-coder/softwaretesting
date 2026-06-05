@@ -233,6 +233,14 @@ function normalizeOrder(order) {
   };
 }
 
+function sortOrdersByDate(orders) {
+  return [...orders].sort((a, b) => {
+    const dateA = a.createdAt?.toDate?.() || new Date(a.createdAt);
+    const dateB = b.createdAt?.toDate?.() || new Date(b.createdAt);
+    return dateB.getTime() - dateA.getTime();
+  });
+}
+
 function normalizeQuery(ticket) {
   return {
     ...ticket,
@@ -855,7 +863,7 @@ async function loadData() {
     state.inventory = inventorySource.map(normalizeInventory);
     state.users = customerProfiles.map(normalizeUser);
     state.orderItems = orderItems;
-    state.orders = orders.map(normalizeOrder);
+    state.orders = sortOrdersByDate(orders.map(normalizeOrder));
     state.queries = queries.map(normalizeQuery);
     renderAll();
     
@@ -873,7 +881,7 @@ async function loadData() {
       
       // Real-time listener for orders
       onSnapshot(collection(customerDb, "orders"), (snapshot) => {
-        state.orders = snapshot.docs.map((doc) => normalizeOrder({ ...doc.data(), docId: doc.id }));
+        state.orders = sortOrdersByDate(snapshot.docs.map((doc) => normalizeOrder({ ...doc.data(), docId: doc.id })));
         renderOrders();
         renderStats();
       });
@@ -911,7 +919,7 @@ async function syncOrders() {
     ]);
     
     state.orderItems = orderItems;
-    state.orders = orders.map(normalizeOrder);
+    state.orders = sortOrdersByDate(orders.map(normalizeOrder));
     renderOrders();
     renderStats();
     

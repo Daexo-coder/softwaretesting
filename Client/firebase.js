@@ -4,7 +4,7 @@ import {
   firebaseConfig,
   firebaseDatabases,
   hasFirebaseConfig
-} from "../firebase/config.js";
+} from "./firebase/config.js";
 
 export const firebaseReady = hasFirebaseConfig();
 
