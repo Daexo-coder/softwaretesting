@@ -1,19 +1,33 @@
 {
   "expo": {
-    "name": "Datamak Technologies Mobile",
+    "name": "ICT Commerce Mobile",
     "slug": "ict-commerce-mobile",
     "version": "1.0.0",
-    "sdkVersion": "54.0.0",
-    "jsEngine": "jsc",
-    "platforms": [
-      "ios",
-      "android",
-      "web"
-    ],
-    "entryPoint": "./index.js",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
     "assetBundlePatterns": [
       "**/*"
     ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.daexo.ictcommercemobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.daexo.ictcommercemobile"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
     "extra": {
       "eas": {
         "projectId": "2b06082d-2342-4e56-bb36-180c388ec71f"
