@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Products - Datamak Technologies</title>
+    <link rel="stylesheet" href="./products.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">DT</span>
+        <span><strong>Datamak Technologies</strong><small>Customer App</small></span>
+      </a>
+      <nav class="side-nav" aria-label="Primary">
+        <a class="active" href="#"><span>□</span>Products</a>
+        <a href="#"><span>▱</span>Cart</a>
+        <a href="#"><span>▣</span>Orders</a>
+        <a href="#"><span>○</span>Account</a>
+      </nav>
+      <div class="side-bottom">
+        <div class="theme-switch"><span>☼</span><span class="toggle"><i></i></span><span>☾</span></div>
+        <p>© 2025 Datamak Technologies<br />All rights reserved.</p>
+        <div class="side-card"></div>
+      </div>
+    </aside>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p>Customer App</p>
+          <h1>Products</h1>
+        </div>
+        <label class="search">
+          <input type="search" placeholder="Search products" />
+          <span>⌕</span>
+        </label>
+        <button class="logout" type="button"><span>↪</span>Log out</button>
+      </header>
+
+      <section class="filters" aria-label="Product filters">
+        <div class="filter-line">
+          <strong>Categories</strong>
+          <div class="chips">
+            <button class="chip active">All</button>
+            <button class="chip">Hardware</button>
+            <button class="chip">Peripherals</button>
+            <button class="chip">Accessories</button>
+            <button class="chip">Audio & Wearables</button>
+            <button class="chip">Spare Parts</button>
+            <button class="chip">Software</button>
+            <button class="chip">Web Hosting</button>
+          </div>
+        </div>
+        <div class="filter-line">
+          <strong>Brands</strong>
+          <div class="chips">
+            <button class="chip active">All brands</button>
+            <button class="chip">12346532</button>
+            <button class="chip">90876544678</button>
+            <button class="chip">Dell</button>
+            <button class="chip">FIFA</button>
+            <button class="chip">HP</button>
+            <button class="chip">Headsets</button>
+            <button class="chip">ICT</button>
+            <button class="chip">KEYBOARD</button>
+            <button class="chip">Lenovo</button>
+            <button class="chip">Mouse</button>
+            <button class="chip">+5 more⌄</button>
+          </div>
+        </div>
+        <div class="filter-line">
+          <strong>Availability</strong>
+          <div class="chips">
+            <button class="chip active">Any</button>
+            <button class="chip">Available</button>
+            <button class="chip">Out of stock</button>
+          </div>
+        </div>
+        <div class="filter-line">
+          <strong>Condition</strong>
+          <div class="chips">
+            <button class="chip active">All cond</button>
+            <button class="chip">New</button>
+            <button class="chip">Used</button>
+          </div>
+        </div>
+        <div class="filter-line">
+          <strong>Price range</strong>
+          <div class="price-inputs">
+            <input placeholder="Min price" />
+            <span>-</span>
+            <input placeholder="Max price" />
+          </div>
+        </div>
+        <div class="filter-line sort-line">
+          <strong>Sort by</strong>
+          <div class="chips">
+            <button class="chip active">Newest</button>
+            <button class="chip">Lowest</button>
+            <button class="chip">Highest</button>
+            <button class="chip">Popularity</button>
+          </div>
+          <button class="clear" type="button">↻ Clear all</button>
+        </div>
+      </section>
+
+      <section class="products-grid" aria-label="Products">
+        <article class="product-card">
+          <button class="heart" data-product-id="SW-48P" aria-label="Love product"><span>♡</span><b>0</b></button>
+          <img src="../Admin/assets/inventory-photos/switch.svg" alt="Ubiquiti 48 Port PoE Switch" />
+          <h2>Ubiquiti 48 Port PoE Switch</h2>
+          <p>Ubiquiti · Peripherals</p>
+          <strong class="price">M14,900</strong>
+          <span class="stock"><i></i>Available</span>
+          <div class="actions"><button class="outline">ⓘ Details</button><button>▱ Add to cart</button></div>
+        </article>
+        <article class="product-card">
+          <button class="heart" data-product-id="HP-ELITE-MINI" aria-label="Love product"><span>♡</span><b>0</b></button>
+          <img src="../Admin/assets/inventory-photos/hp.jpg" alt="HP Elite Mini 800" />
+          <h2>HP Elite Mini 800</h2>
+          <p>HP · Hardware</p>
+          <strong class="price">M8,500</strong>
+          <span class="stock"><i></i>Available</span>
+          <div class="actions"><button class="outline">ⓘ Details</button><button>▱ Add to cart</button></div>
+        </article>
+        <article class="product-card">
+          <button class="heart" data-product-id="SV-R350" aria-label="Love product"><span>♡</span><b>0</b></button>
+          <img src="../Admin/assets/inventory-photos/dell.jpg" alt="Dell PowerEdge R350" />
+          <h2>Dell PowerEdge R350</h2>
+          <p>Dell · Hardware</p>
+          <strong class="price">M19,999</strong>
+          <span class="stock"><i></i>Available</span>
+          <div class="actions"><button class="outline">ⓘ Details</button><button>▱ Add to cart</button></div>
+        </article>
+        <article class="product-card">
+          <button class="heart" data-product-id="FIFA-HEADSET" aria-label="Love product"><span>♡</span><b>0</b></button>
+          <img src="../Admin/assets/inventory-photos/headsets.jpg" alt="FIFA Gaming Headset" />
+          <h2>FIFA Gaming Headset</h2>
+          <p>FIFA · Accessories</p>
+          <strong class="price">M1,199</strong>
+          <span class="stock"><i></i>Available</span>
+          <div class="actions"><button class="outline">ⓘ Details</button><button>▱ Add to cart</button></div>
+        </article>
+        <article class="product-card">
+          <button class="heart" data-product-id="WIRELESS-KEYBOARD" aria-label="Love product"><span>♡</span><b>0</b></button>
+          <img src="../Admin/assets/inventory-photos/wireless keyboard.png" alt="Wireless keyboard" />
+          <h2>Wireless Keyboard</h2>
+          <p>KEYBOARD · Peripherals</p>
+          <strong class="price">M399</strong>
+          <span class="stock"><i></i>Available</span>
+          <div class="actions"><button class="outline">ⓘ Details</button><button>▱ Add to cart</button></div>
+        </article>
+        <article class="product-card">
+          <button class="heart" data-product-id="PRECISION-MOUSE" aria-label="Love product"><span>♡</span><b>0</b></button>
+          <img src="../Admin/assets/inventory-photos/mouse.jpg" alt="Mouse" />
+          <h2>Precision Mouse</h2>
+          <p>Mouse · Accessories</p>
+          <strong class="price">M249</strong>
+          <span class="stock"><i></i>Available</span>
+          <div class="actions"><button class="outline">ⓘ Details</button><button>▱ Add to cart</button></div>
+        </article>
+        <article class="product-card">
+          <button class="heart" data-product-id="CONFERENCE-WEBCAM" aria-label="Love product"><span>♡</span><b>0</b></button>
+          <img src="../Admin/assets/inventory-photos/webcam.jpg" alt="Webcam" />
+          <h2>Conference Webcam</h2>
+          <p>ICT · Peripherals</p>
+          <strong class="price">M799</strong>
+          <span class="stock"><i></i>Available</span>
+          <div class="actions"><button class="outline">ⓘ Details</button><button>▱ Add to cart</button></div>
+        </article>
+        <article class="product-card">
+          <button class="heart" data-product-id="LT-T14" aria-label="Love product"><span>♡</span><b>0</b></button>
+          <img src="../Admin/assets/inventory-photos/thinkpad.jpg" alt="Lenovo ThinkPad" />
+          <h2>Lenovo ThinkPad T14</h2>
+          <p>Lenovo · Hardware</p>
+          <strong class="price">M18,900</strong>
+          <span class="stock"><i></i>Available</span>
+          <div class="actions"><button class="outline">ⓘ Details</button><button>▱ Add to cart</button></div>
+        </article>
+        <article class="product-card">
+          <button class="heart" data-product-id="HOST-VPS-BUSINESS" aria-label="Love product"><span>♡</span><b>0</b></button>
+          <img src="../Admin/assets/inventory-photos/server.svg" alt="VPS Business Hosting" />
+          <h2>VPS Business Hosting</h2>
+          <p>Datamak · Web Hosting</p>
+          <strong class="price">M1,850/mo</strong>
+          <span class="stock"><i></i>Available</span>
+          <div class="actions"><button class="outline">ⓘ Details</button><button>▱ Add to cart</button></div>
+        </article>
+      </section>
+    </main>
+
+    <nav class="bottom-dock" aria-label="Quick navigation">
+      <a class="active" href="#"><span>□</span>Products</a>
+      <a href="#"><span>▱</span>Cart</a>
+      <a href="#"><span>▣</span>Orders</a>
+    </nav>
+    <script type="module">
+      import { arrayRemove, arrayUnion, collection, doc, increment, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
+      import { customerDb, firebaseReady } from "./firebase.js";
+
+      const loveCounts = JSON.parse(localStorage.getItem("ic-product-love-counts") || "{}");
+      const lovedProducts = new Set(JSON.parse(localStorage.getItem("ic-loved-products") || "[]"));
+      const visitorId = localStorage.getItem("ic-love-visitor-id") || `web-${crypto.randomUUID()}`;
+      const heartButtons = new Map();
+      localStorage.setItem("ic-love-visitor-id", visitorId);
+
+      document.querySelectorAll(".heart[data-product-id]").forEach((button) => {
+        const id = button.dataset.productId;
+        const icon = button.querySelector("span");
+        const count = button.querySelector("b");
+
+        function render() {
+          const loved = lovedProducts.has(id);
+          button.classList.toggle("active", loved);
+          icon.textContent = loved ? "♥" : "♡";
+          count.textContent = loveCounts[id] || 0;
+        }
+
+        button.addEventListener("click", async () => {
+          const loved = lovedProducts.has(id);
+          loveCounts[id] = Math.max((loveCounts[id] || 0) + (loved ? -1 : 1), 0);
+          if (loved) lovedProducts.delete(id);
+          else lovedProducts.add(id);
+          localStorage.setItem("ic-product-love-counts", JSON.stringify(loveCounts));
+          localStorage.setItem("ic-loved-products", JSON.stringify([...lovedProducts]));
+          render();
+
+          if (!firebaseReady) return;
+          try {
+            await setDoc(doc(customerDb, "productRatings", id), {
+              id,
+              productId: id,
+              loveCount: increment(loved ? -1 : 1),
+              likedBy: loved ? arrayRemove(visitorId) : arrayUnion(visitorId),
+              updatedAt: serverTimestamp()
+            }, { merge: true });
+          } catch (error) {
+            console.error(error);
+          }
+        });
+
+        heartButtons.set(id, { render });
+        render();
+      });
+
+      if (firebaseReady) {
+        onSnapshot(collection(customerDb, "productRatings"), (snapshot) => {
+          snapshot.docs.forEach((ratingDoc) => {
+            const rating = ratingDoc.data();
+            const id = rating.productId || rating.id || ratingDoc.id;
+            loveCounts[id] = Number(rating.loveCount || 0);
+            if (Array.isArray(rating.likedBy) && rating.likedBy.includes(visitorId)) {
+              lovedProducts.add(id);
+            } else {
+              lovedProducts.delete(id);
+            }
+          });
+          localStorage.setItem("ic-product-love-counts", JSON.stringify(loveCounts));
+          localStorage.setItem("ic-loved-products", JSON.stringify([...lovedProducts]));
+          heartButtons.forEach(({ render }) => render());
+        }, (error) => {
+          console.error(error);
+        });
+      }
+    </script>
+  </body>
+</html>

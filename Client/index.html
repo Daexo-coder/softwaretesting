@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="refresh" content="0; url=products.html" />
+    <title>Products - Datamak Technologies</title>
+    <link rel="stylesheet" href="products.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0B1320" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <p>Opening products...</p>
+      <a href="products.html">Open products</a>
+    </main>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((registration) => registration.unregister());
+        });
+      }
+      window.location.replace("products.html");
+    </script>
+  </body>
+</html>
