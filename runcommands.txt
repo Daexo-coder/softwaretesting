@@ -6,3 +6,5 @@
 
 \ict\client> npm install expo react-native react-native-web react-dom @expo/metro-runtime --legacy-peer-deps
 \ict\client> npx expo start
+
+eas build -p android --profile preview

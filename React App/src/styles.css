@@ -75,7 +75,7 @@ h2 {
   position: absolute;
   width: 1px;
   height: 1px;
-  overflow: hidden;
+  overflow: visible;
   clip: rect(0, 0, 0, 0);
 }
 
@@ -744,7 +744,7 @@ small {
   left: 319px;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -764,7 +764,7 @@ small {
 }
 
 .bottomNav .tab.active {
-  margin: 6px;
+  margin: 4px;
   border-radius: 8px;
   color: #fff;
 }

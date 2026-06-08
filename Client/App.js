@@ -88,6 +88,14 @@ export default function App() {
   const [statusMessage, setStatusMessage] = useState("Ready");
   const [checkoutErrors, setCheckoutErrors] = useState([]);
   const [checkoutFieldErrors, setCheckoutFieldErrors] = useState({});
+  const [tickets, setTickets] = useState([]);
+  const [queryDraft, setQueryDraft] = useState({
+    requestType: "Complaint",
+    contacts: "",
+    anonymous: false,
+    message: ""
+  });
+  const [queryStatus, setQueryStatus] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -381,13 +389,14 @@ export default function App() {
   async function loadFirebaseData() {
     if (!firebaseReady) return;
     try {
-      const [loadedProducts, loadedInventory, loadedRatings, loadedCart, loadedOrders, loadedOrderItems] = await Promise.all([
+      const [loadedProducts, loadedInventory, loadedRatings, loadedCart, loadedOrders, loadedOrderItems, loadedTickets] = await Promise.all([
         readRows("catalogProducts"),
         readRows("inventoryItems"),
         readRows("productRatings"),
         readRows("cartItems"),
         readRows("orders"),
-        readRows("orderItems")
+        readRows("orderItems"),
+        readRows("tickets")
       ]);
 
       const nextCatalog = mergeCatalogAndInventory(loadedProducts, loadedInventory);
@@ -416,6 +425,7 @@ export default function App() {
             }))
         );
       }
+      setTickets(loadedTickets.filter((ticket) => !ticket.customerId || ticket.customerId === user.id));
     } catch (error) {
       console.error(error);
     }
@@ -457,6 +467,50 @@ export default function App() {
     setCart((current) => [...current, item]);
     if (item.docId || !firebaseReady) setStatusMessage(`${product.name} added`);
     setScreen("cart");
+  }
+
+  async function submitTicket() {
+    const message = cleanText(queryDraft.message);
+    const contacts = cleanText(queryDraft.contacts);
+    const messageError = validatePlainText("Message", message, { max: 300 });
+    if (messageError) {
+      setQueryStatus(messageError);
+      return;
+    }
+    if (!queryDraft.anonymous && contacts && !phonePattern.test(contacts) && !emailPattern.test(contacts)) {
+      setQueryStatus("Contact must be a valid phone or email address, or submit anonymously.");
+      return;
+    }
+
+    const ticket = {
+      id: `TCK-${Date.now().toString().slice(-5)}`,
+      customerId: user.id,
+      customer: customerName,
+      customerName,
+      contacts: queryDraft.anonymous ? "" : contacts,
+      anonymous: queryDraft.anonymous,
+      requestType: queryDraft.requestType,
+      message,
+      status: "Submitted",
+      response: "",
+      createdAt: new Date().toISOString()
+    };
+
+    try {
+      if (firebaseReady) {
+        const ref = await addDoc(collection(customerDb, "tickets"), {
+          ...ticket,
+          createdAt: serverTimestamp()
+        });
+        ticket.docId = ref.id;
+      }
+      setTickets((current) => [ticket, ...current]);
+      setQueryDraft({ requestType: "Complaint", contacts: "", anonymous: false, message: "" });
+      setQueryStatus("Query submitted successfully.");
+    } catch (error) {
+      console.error(error);
+      setQueryStatus("Could not submit query. Please try again.");
+    }
   }
 
   function productRating(product) {
@@ -790,7 +844,7 @@ export default function App() {
   }
 
   function renderNavButton(name, label) {
-    const icons = { products: "shopping-outline", cart: "cart-outline", orders: "archive-outline" };
+    const icons = { products: "shopping-outline", cart: "cart-outline", orders: "archive-outline", queries: "message-text-outline" };
     const displayLabel = name === "cart" && cart.length ? `${label} (${cart.length})` : label;
     return (
       <TouchableOpacity key={name} style={[styles.tabButton, screen === name && styles.tabButtonActive]} onPress={() => setScreen(name)}>
@@ -877,7 +931,7 @@ export default function App() {
           </View>
           <View>
             <Text style={styles.subtitle}>Customer App</Text>
-            <Text style={styles.title}>{screen === "products" ? "Products" : screen.charAt(0).toUpperCase() + screen.slice(1)}</Text>
+            <Text style={styles.title}>{screen === "products" ? "Products" : screen === "queries" ? "Customer Queries" : screen.charAt(0).toUpperCase() + screen.slice(1)}</Text>
           </View>
         </View>
         <TouchableOpacity style={styles.logoutButton} onPress={logout}>
@@ -1266,11 +1320,67 @@ export default function App() {
             )) : <Text style={styles.cardMeta}>No orders yet. Checkout receipts will appear here.</Text>}
           </View>
         )}
+
+        {screen === "queries" && (
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>Customer Queries</Text>
+            <Text style={styles.fieldLabel}>Request type</Text>
+            <View style={styles.typeRow}>
+              {[["Question", "question-answer"], ["Complaint", "alert-circle-outline"], ["Delivery Tracking", "truck-outline"]].map(([type, icon]) => (
+                <TouchableOpacity
+                  key={type}
+                  style={[styles.typeButton, queryDraft.requestType === type && styles.typeButtonActive]}
+                  onPress={() => setQueryDraft((current) => ({ ...current, requestType: type }))}
+                >
+                  <MaterialCommunityIcons name={icon} size={18} color={queryDraft.requestType === type ? "#FFFFFF" : "#253858"} />
+                  <Text style={[styles.typeText, queryDraft.requestType === type && styles.typeTextActive]}>{type}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+            <Text style={styles.fieldLabel}>Contact phone or email</Text>
+            <TextInput
+              style={[styles.input, queryDraft.anonymous && styles.inputDisabled]}
+              placeholder="Enter phone or email"
+              value={queryDraft.contacts}
+              onChangeText={(text) => setQueryDraft((current) => ({ ...current, contacts: text }))}
+              editable={!queryDraft.anonymous}
+            />
+            <View style={[styles.row, styles.anonymousRow]}>
+              <TouchableOpacity style={[styles.checkbox, queryDraft.anonymous && styles.checkboxActive]} onPress={() => setQueryDraft((current) => ({ ...current, anonymous: !current.anonymous, contacts: current.anonymous ? current.contacts : "" }))}>
+                {queryDraft.anonymous ? <Text style={styles.checkboxMark}>✓</Text> : null}
+              </TouchableOpacity>
+              <Text style={styles.checkboxLabel}>Submit anonymously</Text>
+            </View>
+            <Text style={styles.fieldLabel}>Message</Text>
+            <TextInput
+              style={[styles.input, styles.textArea]}
+              placeholder="Write your complaint or question"
+              value={queryDraft.message}
+              onChangeText={(text) => setQueryDraft((current) => ({ ...current, message: text }))}
+              multiline
+            />
+            {queryStatus ? <Text style={styles.messageText}>{queryStatus}</Text> : null}
+            <TouchableOpacity style={styles.primaryButton} onPress={submitTicket}>
+              <Text style={styles.primaryText}>Send query</Text>
+            </TouchableOpacity>
+
+            <Text style={[styles.cardTitle, { marginTop: 24 }]}>Your messages</Text>
+            {tickets.length ? tickets.map((ticket) => (
+              <View key={ticket.id || ticket.docId} style={[styles.card, styles.ticketCard]}>
+                <Text style={styles.cardMeta}>{ticket.requestType || "Question"} • {ticket.status || "Submitted"}</Text>
+                <Text style={styles.cardText}>{ticket.message}</Text>
+                <Text style={styles.cardMeta}>Response:</Text>
+                <Text style={styles.cardText}>{ticket.response || "Awaiting admin response"}</Text>
+              </View>
+            )) : <Text style={styles.cardMeta}>No queries yet. Send one using the form above.</Text>}
+          </View>
+        )}
       </ScrollView>
       <View style={styles.footer}>
         {renderNavButton("products", "Products")}
         {renderNavButton("cart", "Cart")}
         {renderNavButton("orders", "Orders")}
+        {renderNavButton("queries", "Queries")}
       </View>
     </SafeAreaView>
   );
@@ -1336,6 +1446,39 @@ const styles = StyleSheet.create({
     marginTop: 4
   },
   textArea: { minHeight: 104, textAlignVertical: "top" },
+  typeRow: { flexDirection: "row", flexWrap: "wrap", marginBottom: 10 },
+  typeButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: "#D9E0EA",
+    backgroundColor: "#FFFFFF",
+    marginRight: 8,
+    marginBottom: 8
+  },
+  typeButtonActive: { backgroundColor: "#05746F", borderColor: "#05746F" },
+  typeText: { color: "#334155", fontWeight: "700" },
+  typeTextActive: { color: "#FFFFFF" },
+  inputDisabled: { backgroundColor: "#F1F5F9" },
+  anonymousRow: { alignItems: "center", marginBottom: 12 },
+  checkbox: {
+    width: 24,
+    height: 24,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: "#D9E0EA",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 10,
+    backgroundColor: "#FFFFFF"
+  },
+  checkboxActive: { backgroundColor: "#05746F", borderColor: "#05746F" },
+  checkboxMark: { color: "#FFFFFF", fontWeight: "900" },
+  checkboxLabel: { color: "#334155", fontWeight: "700" },
+  ticketCard: { backgroundColor: "#F8FAFC", borderColor: "#D9E0EA", borderWidth: 1, padding: 14, marginTop: 12 },
   primaryButton: { backgroundColor: "#078F88", padding: 14, borderRadius: 8, alignItems: "center", marginTop: 8 },
   primaryText: { color: "#FFFFFF", fontWeight: "900" },
   ghostButton: {

@@ -987,7 +987,8 @@ function App() {
           {[
             ["products", "Products", "products"],
             ["cart", "Cart", "cart"],
-            ["orders", "Orders", "orders"]
+            ["orders", "Orders", "orders"],
+            ["queries", "Queries", "checkout"]
           ].map(([id, label, icon]) => (
             <button key={id} className={active === id ? "tab active" : "tab"} type="button" onClick={() => setActive(id)}>
               <Icon name={icon} />

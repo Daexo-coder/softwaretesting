@@ -893,6 +893,13 @@ async function loadData() {
         renderSales();
         renderStats();
       });
+      
+      // Real-time listener for customer complaints and queries
+      onSnapshot(collection(customerDb, "tickets"), (snapshot) => {
+        state.queries = snapshot.docs.map((doc) => normalizeQuery({ ...doc.data(), docId: doc.id }));
+        renderQueries();
+        renderStats();
+      });
     }
   } catch (error) {
     console.error(error);
